@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+
+<head>
+    <title>Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+
+        .header {
+            background-color: #343a40;
+            color: white;
+            padding: 15px;
+        }
+
+        .card {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h4 {
+            font-weight: 600;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header d-flex justify-content-between align-items-center px-4">
+    <h3><i class="bi bi-camera-video"></i> Smart Attendance System</h3>
+
+    <div>
+        <a href="/camera" class="btn btn-primary me-2">
+            <i class="bi bi-play-circle"></i> Start Attendance
+        </a>
+
+        <a href="/register" class="btn btn-success me-2">
+            <i class="bi bi-person-plus"></i> Register
+        </a>
+
+        <a href="/logout" class="btn btn-danger">
+            <i class="bi bi-box-arrow-right"></i> Logout
+        </a>
+    </div>
+</div>
+
+
+    <div class="row mt-4">
+        <div class="col-md-4">
+            <div class="card p-3 text-center bg-primary text-white">
+                <h5>Total Records</h5>
+                <h3>{{ data|length }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 text-center bg-success text-white">
+                <h5>Total Students</h5>
+                <h3>{{ summary|length }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card p-3 text-center bg-dark text-white">
+                <h5>System Status</h5>
+                <h3>Active</h3>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-4">
+        <div class="row">
+            <!-- LEFT SIDE TABLE -->
+            <div class="col-md-8">
+                <div class="card p-3">
+                    <h4>Attendance Records</h4>
+
+                    <table class="table table-bordered table-striped mt-3">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Name</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for row in data %}
+                            <tr>
+                                <td>{{ row.name }}</td>
+                                <td>{{ row.date }}</td>
+                                <td>{{ row.time }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RIGHT SIDE SUMMARY -->
+            <div class="col-md-4">
+                <div class="card p-3">
+                    <h4>Summary</h4>
+
+                    <ul class="list-group mt-3">
+                        {% for name, count in summary.items() %}
+                        <li class="list-group-item d-flex justify-content-between">
+                            {{ name }}
+                            <span>
+                                {{ count }} days | {{ percentage[name] }}%
+                            </span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- PIE CHART SECTION -->
+        <div class="row mt-4">
+            <div class="col-md-6 text-center">
+                <h5>Bar Chart</h5>
+                <img src="/static/chart.png?v={{ data|length }}" class="img-fluid">
+            </div>
+
+            <div class="col-md-6 text-center">
+                <h5>Pie Chart</h5>
+                <img src="/static/pie.png?v={{ data|length }}" class="img-fluid">
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

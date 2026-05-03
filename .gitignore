@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+dataset/
+encodings.pkl
+static/chart.png
+static/pie.png

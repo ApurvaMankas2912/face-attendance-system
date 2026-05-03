@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera</title>
+</head>
+<body>
+
+<h2>Web Camera Attendance</h2>
+
+<video id="video" width="400" autoplay></video>
+<br><br>
+<button onclick="capture()">Capture</button>
+
+<p id="result"></p>
+
+<script>
+const video = document.getElementById("video");
+
+// Access webcam
+navigator.mediaDevices.getUserMedia({ video: true })
+    .then(stream => {
+        video.srcObject = stream;
+    });
+
+function capture() {
+    let canvas = document.createElement("canvas");
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+
+    let ctx = canvas.getContext("2d");
+    ctx.drawImage(video, 0, 0);
+
+    let image = canvas.toDataURL("image/jpeg");
+
+    fetch("/recognize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: image })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = "Detected: " + data.name;
+    });
+}
+</script>
+
+</body>
+</html>
